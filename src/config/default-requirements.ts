@@ -1,0 +1,88 @@
+import { Requirement } from "../lib/scoring/types";
+
+export const DEFAULT_REQUIREMENTS: Requirement[] = [
+  {
+    key: "cost",
+    requirement: "Monthly rent within budget",
+    weight: 10,
+    hardConstraint: true,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "layout",
+    requirement: "Required beds and baths",
+    weight: 8,
+    hardConstraint: true,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "flooring",
+    requirement: "Hardwood or wood-look flooring in specified rooms",
+    weight: 7,
+    hardConstraint: false,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "appliances",
+    requirement: "Modern appliances",
+    weight: 6,
+    hardConstraint: false,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "sunlight",
+    requirement: "Good natural sunlight (e.g., morning sunlight)",
+    weight: 7,
+    hardConstraint: false,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "ventilation",
+    requirement: "Good natural ventilation",
+    weight: 6,
+    hardConstraint: false,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "parking",
+    requirement: "Parking included or within stated fee",
+    weight: 6,
+    hardConstraint: false,
+    requiredSpecificity: "property_wide",
+  },
+  {
+    key: "laundry",
+    requirement: "In-unit washer/dryer",
+    weight: 7,
+    hardConstraint: true,
+    requiredSpecificity: "exact_unit",
+  },
+  {
+    key: "schools",
+    requirement: "Nearby school information",
+    weight: 5,
+    hardConstraint: false,
+    requiredSpecificity: "community",
+  },
+  {
+    key: "parks",
+    requirement: "Nearby public parks",
+    weight: 4,
+    hardConstraint: false,
+    requiredSpecificity: "community",
+  },
+  {
+    key: "commute",
+    requirement: "Travel time to specified destination",
+    weight: 8,
+    hardConstraint: false,
+    requiredSpecificity: "property_wide",
+  },
+  {
+    key: "amenities",
+    requirement: "Pool, gym, playground, etc.",
+    weight: 4,
+    hardConstraint: false,
+    requiredSpecificity: "community",
+  },
+];
