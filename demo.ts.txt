@@ -1,0 +1,34 @@
+@'
+import { scoreProperty } from "./src/lib/scoring/score-property";
+import { DEFAULT_REQUIREMENTS } from "./src/config/default-requirements";
+
+const sampleFindings = [
+  {
+    criterionKey: "cost",
+    value: true,
+    specificity: "exact_unit" as const,
+    confidence: "high" as const,
+    sourceUrl: "https://example.com",
+    sourceExcerpt: "$4,200/mo (within $4,500 budget)",
+  },
+  {
+    criterionKey: "layout",
+    value: true,
+    specificity: "exact_unit" as const,
+    confidence: "high" as const,
+    sourceUrl: "https://example.com",
+    sourceExcerpt: "2 Bed / 2 Bath, 1,100 sq ft",
+  },
+  {
+    criterionKey: "flooring",
+    value: true,
+    specificity: "community" as const,
+    confidence: "high" as const,
+    sourceUrl: "https://example.com",
+    sourceExcerpt: "Model units feature wood-look flooring",
+  },
+];
+
+const report = scoreProperty(DEFAULT_REQUIREMENTS, sampleFindings);
+console.log(JSON.stringify(report, null, 2));
+'@ | Set-Content -Path demo.ts -Encoding UTF8
